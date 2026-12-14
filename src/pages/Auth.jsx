@@ -1,13 +1,13 @@
-
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useAuth } from "../context/AuthContext";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 
 export default function Auth() {
   const { signUp, user, logout, login } = useAuth();
 
-  const [mode, setMode] = useState("signup");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const mode = searchParams.get("mode") === "login" ? "login" : "signup";
   const [error, setError] = useState(null);
 
   const navigate = useNavigate();
@@ -23,7 +23,8 @@ export default function Auth() {
   const password = watch("password");
 
   const toggleAuth = () => {
-    setMode((prev) => (prev === "signup" ? "login" : "signup"));
+    const newMode = mode === "signup" ? "login" : "signup";
+    setSearchParams({mode: newMode});
     setError(null);
     reset();
   };
@@ -55,7 +56,6 @@ export default function Auth() {
   return (
     <div className="page">
       <div className="container">
-
         {user && (
           <div className="status-message">
             <p>User logged in: {user.email}</p>
@@ -70,10 +70,7 @@ export default function Auth() {
         </h1>
 
         <form onSubmit={handleSubmit(onSubmit)} className="auth-form">
-
-          {error && (
-            <div className="error-message">{error}</div>
-          )}
+          {error && <div className="error-message">{error}</div>}
 
           {/* Username */}
           {mode === "signup" && (
@@ -92,9 +89,7 @@ export default function Auth() {
               />
 
               {errors.username && (
-                <span className="form-error">
-                  {errors.username.message}
-                </span>
+                <span className="form-error">{errors.username.message}</span>
               )}
             </div>
           )}
@@ -115,9 +110,7 @@ export default function Auth() {
             />
 
             {errors.email && (
-              <span className="form-error">
-                {errors.email.message}
-              </span>
+              <span className="form-error">{errors.email.message}</span>
             )}
           </div>
 
@@ -141,18 +134,14 @@ export default function Auth() {
             />
 
             {errors.password && (
-              <span className="form-error">
-                {errors.password.message}
-              </span>
+              <span className="form-error">{errors.password.message}</span>
             )}
           </div>
 
           {/* Confirm Password */}
           {mode === "signup" && (
             <div className="form-group">
-              <label htmlFor="confirmPassword">
-                Confirm Password
-              </label>
+              <label htmlFor="confirmPassword">Confirm Password</label>
 
               <input
                 type="password"
@@ -175,7 +164,6 @@ export default function Auth() {
           <button type="submit" className="btn-submit">
             {mode === "signup" ? "Sign Up" : "Login"}
           </button>
-
         </form>
 
         <div className="auth-switch">
@@ -195,7 +183,6 @@ export default function Auth() {
             </p>
           )}
         </div>
-
       </div>
     </div>
   );

@@ -20,10 +20,10 @@ export default function Navbar() {
             <div className="nav-auth-links">
               {!user ? (
                 <>
-                  <Link to="/auth" className="nav-auth-link">
+                  <Link to="/auth?mode=login" className="nav-auth-link">
                     Login
                   </Link>
-                  <Link to="/auth" className="nav-auth-link">
+                  <Link to="/auth?mode=signup" className="nav-auth-link">
                     Signup
                   </Link>{" "}
                 </>

@@ -38,7 +38,11 @@ export default function CartProvider({ children }) {
       removeFromCart(productId);
       return;
     }
-    setCartItems(item.id === productId ? { ...item, quantity } : item);
+    setCartItems(
+      cartItems.map((item) =>
+        item.id === productId ? { ...item, quantity } : item
+      )
+    );
   };
 
   const getCartTotal = () => {
