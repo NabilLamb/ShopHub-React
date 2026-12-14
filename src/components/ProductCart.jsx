@@ -1,6 +1,11 @@
 import { Link } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
-export default function ProductCart({ product}) {
+export default function ProductCart({ product }) {
+  const { addToCart, cartItems } = useCart();
+  const productInCart = cartItems.find((item) => item.id === product.id);
+  const QuantityProductLabel = productInCart ? `(${productInCart.quantity})` : "";
+
   return (
     <div className="product-card">
       <img className="product-image" src={product.image} alt={product.name} />
@@ -11,7 +16,12 @@ export default function ProductCart({ product}) {
         <Link className="btn-view-details" to={`/products/${product.id}`}>
           View Details
         </Link>
-        <button className="btn-add-to-cart">Add to Cart</button>
+        <button
+          className="btn-add-to-cart"
+          onClick={() => addToCart(product.id)}
+        >
+          Add to Cart {QuantityProductLabel}
+        </button>
       </div>
     </div>
   );
